@@ -72,8 +72,10 @@ final class FormParser
         $pair = [];
         $fields = [];
 
-        foreach (\explode("&", $body, $this->fieldCountLimit) as $pair) {
-            $pair = \explode("=", $pair, 2);
+        $pairs = \explode("&", $body, $this->fieldCountLimit);
+        for ($i = 0, $length = \count($pairs); $i < $length; ++$i) {
+            $pair = \explode("=", $pairs[$i], 2);
+            unset($pairs[$i]);
             $field = \urldecode($pair[0]);
             $value = \urldecode($pair[1] ?? "");
 
