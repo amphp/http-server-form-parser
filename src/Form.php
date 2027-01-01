@@ -132,7 +132,18 @@ final class Form
      */
     public function getNames(): array
     {
-        /** @psalm-suppress PropertyTypeCoercion */
-        return $this->names ??= \array_map(\strval(...), \array_keys($this->fields));
+        return $this->names ??= $this->collectNames();
+    }
+
+    /** @return list<non-empty-string> */
+    private function collectNames(): array
+    {
+        $names = [];
+        foreach ($this->fields as $name => $_) {
+            /** @var int|non-empty-string $name */
+            $names[] = (string) $name;
+        }
+
+        return $names;
     }
 }

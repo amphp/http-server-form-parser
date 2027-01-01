@@ -30,6 +30,15 @@ class FormTest extends AsyncTestCase
         ], $form->getValues());
     }
 
+    public function testFieldNamesKeepTheirOrderAndStringRepresentation(): void
+    {
+        $form = new Form(["foo" => ["a", "b"], 0 => ["c"], "01" => ["d"], -1 => ["e"]]);
+
+        $names = $form->getNames();
+        $this->assertSame(["foo", "0", "01", "-1"], $names);
+        $this->assertSame($names, $form->getNames());
+    }
+
     public function testFormWithFiles(): void
     {
         $file = new BufferedFile("file_path", "contents");
